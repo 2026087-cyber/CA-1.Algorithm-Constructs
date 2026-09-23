@@ -26,6 +26,7 @@ class Storage{
   int front; //First element
   int rear;   //Last element
   int capacity;   //Capacity of storage
+  boolean fifo = true;
 
   Storage (int capacity) {
       this.capacity = capacity;
@@ -50,11 +51,16 @@ class Storage{
       }
   }
   
+  
   void add (){
       
   }
   
-  void remove(){
+  void removeFirst(){
+      
+  }
+  
+  void removeLast(){
       
   }
   
@@ -71,7 +77,13 @@ class Storage{
   }
   
   void toggleMode(){
-      
+      if (fifo == true){
+          fifo = false;
+          System.out.println("\nMode changed to LIFO");
+      } else {
+          fifo = true;
+          System.out.println("\nMode changed to FIFO");
+      }
   }
 }
 
@@ -83,6 +95,7 @@ public class AlgorithmConstructsGitHubCA1 {
 
     static Scanner myScan = new Scanner(System.in);
     static Storage storage = new Storage(10);
+    
     /**
      * @param args the command line arguments
      */
@@ -105,27 +118,35 @@ public class AlgorithmConstructsGitHubCA1 {
         try{
             switch (option){
                 case "1" -> {
-                    add();
+                    storage.add();
                     break;
                 }
+                
                 case "2" -> {
-                    remove();
+                    if (storage.fifo){
+                        System.out.println("\nThe first element was removed: " + storage.storage[storage.front].name);
+                        storage.removeFirst();
+                    } else {
+                        System.out.println("\nThe last element was removed: " + storage.storage[storage.front].name);
+                        storage.removeLast();
+                    }
                     break;
                 }
+                
                 case "3" -> {
-                    peek();
+                    storage.peek();
                     break;
                 }
                 case "4" -> {
-                    display();
+                    storage.display();
                     break;
                 }
                 case "5" -> {
-                    search();
+                    storage.search();
                     break;
                 }
                 case "6" -> {
-                    toggleMode();
+                    storage.toggleMode();
                     break;
                 }
                 case "7" -> {
