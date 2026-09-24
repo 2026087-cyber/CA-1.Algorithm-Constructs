@@ -72,7 +72,7 @@ import java.time.LocalDateTime;   //Stores date and time
             }
         }
         
-//Checks if the storage is full
+        //Checks if the storage is full
         boolean IsFull(){
             if ((rear + 1) % capacity == front){    
                 return true;
@@ -122,7 +122,7 @@ import java.time.LocalDateTime;   //Stores date and time
             try {
                 System.out.print("\nWeight (gr): ");
                 //Convert the input from String to double
-                weight = Double.parseDouble(myScan.nextLine());
+                weight = Double.parseDouble(myScan.nextLine().trim());
                 // Weight must be greater than zero
                 if (weight <= 0){
                     System.out.println("\nWeight must be higher than '0'.");
@@ -144,7 +144,7 @@ import java.time.LocalDateTime;   //Stores date and time
             try {
                 System.out.print("Best Before (YYYY-MM-DD): ");
                 // Convert the input into a LocalDate
-                bestBefore = LocalDate.parse(myScan.nextLine());
+                bestBefore = LocalDate.parse(myScan.nextLine().trim());
                 // Gets today's date
                 today = LocalDate.now();
                 
@@ -248,7 +248,7 @@ import java.time.LocalDateTime;   //Stores date and time
             }
             //Start from the first food (front)
             int i = front;
-            System.out.println("\n Name  |  Weight  |   Best Before   |   Day entered");
+            System.out.println("\n Name  |  Weight  |   Best Before   |   Day/Time entered");
             System.out.println("===========================================================");
             
             //Move through the storage (array)
@@ -408,7 +408,6 @@ public class AlgorithmConstructsGitHubCA1 {
                 //Handle an invalid menu option
                 default -> {
                     System.out.println("\nInvalid option.");
-                    System.out.print("Must select an option from 1 to 7: ");
                     break;
                 }
             }
