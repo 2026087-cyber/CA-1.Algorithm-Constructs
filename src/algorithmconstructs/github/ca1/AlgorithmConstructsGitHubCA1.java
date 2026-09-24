@@ -51,35 +51,35 @@ import java.time.LocalDateTime;
         boolean fifo = true;
         Scanner myScan = new Scanner(System.in);
 
-    Storage (int capacity) {
-        this.capacity = capacity;
-        this.storage = new Food[capacity];
-        this.front = -1;
-        this.rear = -1;
-    }
-  
-    boolean IsEmpty(){
-      if (front == -1 && rear == -1){
-          return true;
-      } else {
-          return false;
-      }
-  }
-  
-    boolean IsFull(){
-      if ((rear + 1) % capacity == front){
-          return true;
-      } else {
-          return false;
-      }
-  }
-  
-  
-    void add (){
-        if (IsFull()){
-            System.out.println("\nStorage is Full.");
-            return;
+        Storage (int capacity) {
+            this.capacity = capacity;
+            this.storage = new Food[capacity];
+            this.front = -1;
+            this.rear = -1;
         }
+  
+        boolean IsEmpty(){
+            if (front == -1 && rear == -1){
+                return true;
+            } else {
+                return false;
+            }
+        }
+  
+        boolean IsFull(){
+            if ((rear + 1) % capacity == front){    
+                return true;
+            } else {
+                return false;
+            }
+        }
+  
+  
+        void add (){
+            if (IsFull()){
+                System.out.println("\nStorage is Full.");
+                return;
+            }
       
         //Select food
         String name;
@@ -149,120 +149,151 @@ import java.time.LocalDateTime;
         }
         
         // ====Create Food ====
-        Food food;
-        if (name.equalsIgnoreCase("burger")) {
-            food = new Burger(weight, bestBefore);
-        } else if (name.equalsIgnoreCase("pizza")) {
-            food = new Pizza(weight, bestBefore);
-        } else if (name.equalsIgnoreCase("fries")) {
-            food = new Fries(weight, bestBefore);
-        } else if (name.equalsIgnoreCase("sandwich")) {
-            food = new Sandwich(weight, bestBefore);
-        } else {
-            food = new Hotdog(weight, bestBefore);
-        }
+            Food food;
+            if (name.equalsIgnoreCase("burger")) {
+                food = new Burger(weight, bestBefore);
+            } else if (name.equalsIgnoreCase("pizza")) {
+                food = new Pizza(weight, bestBefore);
+            } else if (name.equalsIgnoreCase("fries")) {
+                food = new Fries(weight, bestBefore);
+            } else if (name.equalsIgnoreCase("sandwich")) {
+                food = new Sandwich(weight, bestBefore);
+            } else {
+                food = new Hotdog(weight, bestBefore);
+            }
         
         
         // Add Food to Storage
-        if (IsEmpty()){
-            front = rear = 0;
-        } else {
-            rear = (rear + 1) % capacity;
-        } 
+            if (IsEmpty()){
+                front = rear = 0;
+            } else {
+                rear = (rear + 1) % capacity;
+            } 
         
-        storage[rear] = food;
-        System.out.println("\n" + food.name + " added to the storage.");
-        
-    }
+            storage[rear] = food;
+            System.out.println("\n" + food.name + " added to the storage.");
+            
+        }
     
     
-    void removeFirst(){
-        if (IsEmpty()) {
-            System.out.println("\nStorage is empty.");
-        } else {
-            System.out.println("\nThe first element was removed: " + 
+        void removeFirst(){
+            if (IsEmpty()) {
+                System.out.println("\nStorage is empty.");
+            } else {
+                System.out.println("\nThe first element was removed: " + 
                     storage[front].name);
             
-            if (front == rear) {
-                front = rear = -1;
-            } else {
-                front = (front + 1) % capacity;
+                if (front == rear) {
+                    front = rear = -1;
+                } else {
+                    front = (front + 1) % capacity;
+                }
             }
         }
-    }
   
-    void removeLast(){
-        if (IsEmpty()) {
-            System.out.println("\nStorage is empty.");
-        } else {
-            System.out.println("\nThe last element was removed: " + 
+        void removeLast(){
+            if (IsEmpty()) {
+                System.out.println("\nStorage is empty.");
+            } else {
+                System.out.println("\nThe last element was removed: " + 
                     storage[rear].name);
             
-            if (front == rear) {
-                front = rear = -1;
-            } else if (rear == 0) {
-                rear = capacity - 1;
+                if (front == rear) {
+                    front = rear = -1;
+                } else if (rear == 0) {
+                    rear = capacity - 1;
+                } else {
+                    rear--;
+                }
+            }
+        }
+  
+        void peek (){
+            if (IsEmpty()) {
+                System.out.println("\nStorage is empty.");
+                return;
+            }
+      
+            if (fifo){
+                System.out.println("\nFirst product: " + storage[front].name);
+                System.out.println("Weight: " + storage[front].weight);
+                System.out.println("BestBefore: " + storage[front].bestBefore);
             } else {
-                rear--;
+                System.out.println("\nLast product: " + storage[rear].name);
+                System.out.println("Weight: " + storage[rear].weight);
+                System.out.println("BestBefore: " + storage[rear].bestBefore);
+            }
+        }
+      
+  
+        void display(){
+            if (IsEmpty()) {
+                System.out.println("\nStorage is empty.");
+                return;
+            }
+      
+            int i = front;
+      
+            while (true) {
+                System.out.println("\n" +
+                        storage[i].name + " - " +
+                        storage[i].weight + " - " +
+                        storage[i].bestBefore + " - " +
+                        storage[i].timeAdded);
+
+                if (i == rear){
+                    break;
+                }
+          
+                i = (i + 1) % capacity;
+            }
+        }
+  
+        void search (){
+            
+            if (IsEmpty()) {
+                System.out.println("\nStorage is empty.");
+                return;
+            }
+            
+            System.out.println("\nEnter food name: ");
+            String name = myScan.nextLine().trim();
+            
+            int i = front;
+            int count = 0;
+            System.out.println("\nName  |  Weight  |  Best Before");
+            
+            while (true) {
+                if (storage[i].name.equalsIgnoreCase(name)){
+                    System.out.println(storage[i].name + " | " + 
+                            storage[i].weight + " | " +
+                            storage[i].bestBefore);
+                    count++;
+                }
+                
+                if (i == rear){
+                    break;
+                }
+                
+                i = (i + 1) % capacity;
+            }
+            if (count == 0){
+                System.out.println("\nFood not found.");
+            } else {
+                System.out.println("\nNumber of products: " + count);
+            }
+        }
+  
+        void toggleMode(){
+            if (fifo == true){
+                fifo = false;
+                System.out.println("\nMode changed to LIFO");
+            } else {
+                fifo = true;
+                System.out.println("\nMode changed to FIFO");
             }
         }
     }
-  
-    void peek (){
-        if (IsEmpty()) {
-            System.out.println("\nStorage is empty.");
-            return;
-        }
-      
-        if (fifo){
-            System.out.println("\nFirst product: " + storage[front].name);
-            System.out.println("Weight: " + storage[front].weight);
-            System.out.println("BestBefore: " + storage[front].bestBefore);
-        } else {
-            System.out.println("\nLast product: " + storage[rear].name);
-            System.out.println("Weight: " + storage[rear].weight);
-            System.out.println("BestBefore: " + storage[rear].bestBefore);
-        }
-    }
-      
-  
-    void display(){
-        if (IsEmpty()) {
-            System.out.println("\nStorage is empty.");
-            return;
-        }
-      
-        int i = front;
-      
-      while (true) {
-          System.out.println("\n" +
-                  storage[i].name + " - " +
-                  storage[i].weight + " - " +
-                  storage[i].bestBefore + " - " +
-                  storage[i].timeAdded);
-
-          if (i == rear){
-              break;
-          }
-          
-          i = (i + 1) % capacity;
-      }
-  }
-  
-  void search (){
-      
-  }
-  
-  void toggleMode(){
-      if (fifo == true){
-          fifo = false;
-          System.out.println("\nMode changed to LIFO");
-      } else {
-          fifo = true;
-          System.out.println("\nMode changed to FIFO");
-      }
-  }
-}
 
 
 /**
@@ -271,7 +302,7 @@ import java.time.LocalDateTime;
  */
 public class AlgorithmConstructsGitHubCA1 {
 
-    private static Scanner myScan = new Scanner(System.in);
+    static Scanner myScan = new Scanner(System.in);
     static Storage storage = new Storage(10);
     
     /**
