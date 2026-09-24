@@ -174,49 +174,65 @@ import java.time.LocalDateTime;
         System.out.println("\n" + food.name + " added to the storage.");
         
     }
+    
+    
+    void removeFirst(){
+        if (IsEmpty()) {
+            System.out.println("\nStorage is empty.");
+        } else {
+            System.out.println("\nThe first element was removed: " + 
+                    storage[front].name);
+            
+            if (front == rear) {
+                front = rear = -1;
+            } else {
+                front = (front + 1) % capacity;
+            }
+        }
+    }
   
+    void removeLast(){
+        if (IsEmpty()) {
+            System.out.println("\nStorage is empty.");
+        } else {
+            System.out.println("\nThe last element was removed: " + 
+                    storage[rear].name);
+            
+            if (front == rear) {
+                front = rear = -1;
+            } else if (rear == 0) {
+                rear = capacity - 1;
+            } else {
+                rear--;
+            }
+        }
+    }
   
-  void removeFirst(){
-      if (IsEmpty()) {
-          System.out.println("\nStorage is empty.");
-      } else if (front == rear) {
-          front = rear = -1;
-      } else {
-          front = (front + 1) % capacity;
-      } 
-      return;
-  }
-  
-  void removeLast(){
-      if (IsEmpty()) {
-          System.out.println("\nStorage is empty.");
-      } else if (front == rear) {
-          front = rear = -1;
-      } else if (rear == 0) {
-          rear = capacity - 1;
-      } else {
-          rear--;
-      }
-  }
-  
-  void peek (){
-      if (IsEmpty()) {
-          System.out.println("\nStorage is empty.");
-          return;
-      }
+    void peek (){
+        if (IsEmpty()) {
+            System.out.println("\nStorage is empty.");
+            return;
+        }
       
-      System.out.println("\nFirst product: " + storage[front].name);
-      System.out.println("Weight: " + storage[front].weight);
-      System.out.println("BestBefore: " + storage[front].bestBefore);
-  }
-  
-  void display(){
-      if (IsEmpty()) {
-          System.out.println("\nStorage is empty.");
-          return;
-      }
+        if (fifo){
+            System.out.println("\nFirst product: " + storage[front].name);
+            System.out.println("Weight: " + storage[front].weight);
+            System.out.println("BestBefore: " + storage[front].bestBefore);
+        } else {
+            System.out.println("\nLast product: " + storage[rear].name);
+            System.out.println("Weight: " + storage[rear].weight);
+            System.out.println("BestBefore: " + storage[rear].bestBefore);
+        }
+    }
       
-      int i = front;
+  
+    void display(){
+        if (IsEmpty()) {
+            System.out.println("\nStorage is empty.");
+            return;
+        }
+      
+        int i = front;
       
       while (true) {
           System.out.println("\n" +
@@ -305,10 +321,8 @@ public class AlgorithmConstructsGitHubCA1 {
                 
                 case "2" -> {
                     if (storage.fifo){
-                        System.out.println("\nThe first element was removed: " + storage.storage[storage.front].name);
                         storage.removeFirst();
                     } else {
-                        System.out.println("\nThe last element was removed: " + storage.storage[storage.front].name);
                         storage.removeLast();
                     }
                     break;
@@ -348,8 +362,6 @@ public class AlgorithmConstructsGitHubCA1 {
             
         } catch (Exception e) {
             System.out.println("\nError: " + e.getMessage());
-            System.out.println("Goodbye!");
-            return;
         }
     }
 }
